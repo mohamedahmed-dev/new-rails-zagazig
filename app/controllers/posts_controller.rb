@@ -1,5 +1,4 @@
 class PostsController < ApplicationController
-
   # GET /posts
   def index
     @posts = Post.all
@@ -10,4 +9,42 @@ class PostsController < ApplicationController
     @post = Post.find(params[:id])
   end
 
+  # GET /posts/new
+  def new
+    @post = Post.new
+  end
+
+  # POST /posts
+  def create
+    @post = Post.new(post_params)
+
+    if @post.save
+      redirect_to @post
+    else
+      render :new, status: :unprocessable_entity
+    end
+  end
+
+
+# GET /posts/:id/edit
+def edit
+  @post = Post.find(params[:id])
+end
+
+# PATCH /posts/:id
+def update
+  @post = Post.find(params[:id])
+
+  if @post.update(post_params)
+    redirect_to @post
+  else
+    render :edit, status: :unprocessable_entity
+  end
+end
+
+  private
+
+  def post_params
+    params.require(:post).permit(:title, :content)
+  end
 end
