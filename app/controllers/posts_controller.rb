@@ -1,3 +1,13 @@
 class PostsController < ApplicationController
-  # your code goes here
+
+  # GET /posts
+  def index
+    @posts = Post.all
+  end
+
+  # GET /posts/:id
+  def show
+    @post = Post.find(params[:id])
+  end
+
 end
